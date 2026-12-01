@@ -16,6 +16,8 @@ Glyph _glyphOf(Mode mode) => switch (mode) {
   Mode.direct => AppGlyphs.target,
 };
 
+const _modes = [Mode.rule, Mode.global];
+
 void _changeMode(WidgetRef ref, Mode mode) {
   if (ref.read(patchClashConfigProvider).mode == mode) return;
   ref.read(setupActionProvider.notifier).changeMode(mode);
@@ -44,12 +46,12 @@ class OutboundModeCard extends ConsumerWidget {
           const SizedBox(height: 12),
           ConnectedButtonGroup(
             children: [
-              for (final (index, item) in Mode.values.indexed)
+              for (final (index, item) in _modes.indexed)
                 Expanded(
                   child: ConnectedButton(
                     selected: item == mode,
                     first: index == 0,
-                    last: index == Mode.values.length - 1,
+                    last: index == _modes.length - 1,
                     outer: _outer,
                     inner: 12,
                     background: tone,
@@ -131,12 +133,12 @@ class OutboundModeBar extends ConsumerWidget {
               child: ConnectedButtonGroup(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final (index, item) in Mode.values.indexed)
+                  for (final (index, item) in _modes.indexed)
                     Expanded(
                       child: ConnectedButton(
                         selected: item == mode,
                         first: index == 0,
-                        last: index == Mode.values.length - 1,
+                        last: index == _modes.length - 1,
                         outer: outer,
                         inner: 10,
                         background: DashboardColors.of(context).tone,

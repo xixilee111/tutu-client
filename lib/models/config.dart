@@ -145,7 +145,6 @@ const List<DashboardWidget> defaultDashboardWidgets = [
   DashboardWidget.intranetIp,
   DashboardWidget.serviceStatus,
   DashboardWidget.profiles,
-  DashboardWidget.proxyGroups,
   DashboardWidget.connectionStats,
 ];
 
@@ -157,7 +156,6 @@ final List<DashboardWidget> platformDefaultDashboardWidgets = system.isAndroid
         DashboardWidget.networkSpeed,
         DashboardWidget.outboundMode,
         DashboardWidget.profiles,
-        DashboardWidget.proxyGroups,
       ]
     : defaultDashboardWidgets;
 

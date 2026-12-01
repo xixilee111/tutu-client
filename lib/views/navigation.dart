@@ -39,6 +39,7 @@ class Navigation implements NavigationPort {
         glyph: AppGlyphs.profiles,
         label: PageLabel.profiles,
         builder: (_) => const ProfilesView(),
+        modes: [],
       ),
       NavigationItem(
         glyph: AppGlyphs.resources,

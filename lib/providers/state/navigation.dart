@@ -84,7 +84,12 @@ DashboardState dashboardState(Ref ref) {
   final dashboardWidgets = ref.watch(
     appSettingProvider.select((state) => state.dashboardWidgets),
   );
-  return DashboardState(dashboardWidgets: dashboardWidgets);
+  return DashboardState(
+    dashboardWidgets: [
+      for (final w in dashboardWidgets)
+        if (w != DashboardWidget.proxyGroups) w,
+    ],
+  );
 }
 
 @riverpod

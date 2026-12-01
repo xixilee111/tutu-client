@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:fl_clash/tutu/tutu_config.dart';
 
@@ -6,6 +8,32 @@ class TutuLoginException implements Exception {
   final String message;
   @override
   String toString() => message;
+}
+
+const _badCredentials = '账号或者密码错误';
+
+/// 服务端返回的失败信息里，属于「账号/密码不对」一类的统一成同一句提示；
+/// 验证码之类的其它信息原样显示。
+String _friendlyLoginMessage(Object? msg) {
+  final text = '${msg ?? ''}'.trim();
+  if (text.isEmpty) return _badCredentials;
+  if (text.contains('验证码') || text.toLowerCase().contains('captcha')) {
+    return text;
+  }
+  const hints = ['错误', '不存在', '密码', '邮箱', '账号', '用户', '失败'];
+  if (hints.any(text.contains)) return _badCredentials;
+  return text;
+}
+
+/// 用户中心页面其实是登录页（会话没建立）时返回 true。
+bool _looksLikeLoginPage(Response<String> page, String html) {
+  final path = page.realUri.path.toLowerCase();
+  if (path.contains('/auth/login') || path.endsWith('/login')) return true;
+  final code = page.statusCode ?? 200;
+  if (code == 401 || code == 403) return true;
+  return html.contains('name="passwd"') ||
+      html.contains("name='passwd'") ||
+      html.contains('id="passwd"');
 }
 
 /// SSPanel 登录 + 提取订阅链接。
@@ -81,12 +109,20 @@ class SspanelApi {
     }
     _collect(res);
 
-    final body = res.data;
+    // 有些站点返回 JSON 却标成 text/html，这里手动解析一次。
+    Object? body = res.data;
+    if (body is String) {
+      try {
+        body = jsonDecode(body);
+      } catch (_) {}
+    }
     if (body is Map) {
       final ret = body['ret'];
       if (ret != 1 && ret != true) {
-        throw TutuLoginException('${body['msg'] ?? '登录失败，请检查账号或密码'}');
+        throw TutuLoginException(_friendlyLoginMessage(body['msg']));
       }
+    } else if (res.statusCode == 401 || res.statusCode == 403) {
+      throw TutuLoginException(_badCredentials);
     } else if (res.statusCode != 200) {
       throw TutuLoginException('登录失败（HTTP ${res.statusCode}）');
     }
@@ -103,6 +139,10 @@ class SspanelApi {
     final html = page.data ?? '';
     final url = extractSubscription(html);
     if (url == null) {
+      // 会话没建立，被重定向回登录页：说明账号或密码不对。
+      if (_looksLikeLoginPage(page, html)) {
+        throw TutuLoginException(_badCredentials);
+      }
       throw TutuLoginException('登录成功，但没有在用户中心找到订阅链接，请联系客服');
     }
     return url;

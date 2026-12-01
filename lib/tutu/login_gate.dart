@@ -1,4 +1,5 @@
-import 'package:fl_clash/providers/action.dart';
+import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/tutu/sspanel_api.dart';
 import 'package:fl_clash/tutu/tutu_config.dart';
 import 'package:flutter/services.dart';
@@ -104,7 +105,10 @@ class _LoginPageState extends ConsumerState<_LoginPage> {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_kEmailKey, email);
       await prefs.setString(_kSubKey, url);
-      if (mounted) widget.onLoggedIn();
+      if (!mounted) return;
+      // 登录成功后进入「代理」页（配置页已隐藏）。
+      ref.read(currentPageLabelProvider.notifier).toPage(PageLabel.proxies);
+      widget.onLoggedIn();
     } on TutuLoginException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (e) {
