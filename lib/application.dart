@@ -19,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rust_api/rust_api.dart' show NetworkState;
 
 import 'pages/pages.dart';
+import 'tutu/login_gate.dart';
 
 Widget buildManagerStack({
   required bool isDesktop,
@@ -170,7 +171,7 @@ class ApplicationState extends ConsumerState<Application> {
               child: child!,
             );
           },
-          title: appName,
+          title: appDisplayName,
           locale: getLocaleForString(locale),
           supportedLocales: AppLocalizations.supportedLocales,
           themeMode: themeProps.themeMode,
@@ -202,7 +203,7 @@ class ApplicationState extends ConsumerState<Application> {
                 child: prismApp,
               );
       },
-      child: const HomePage(),
+      child: const LoginGate(child: HomePage()),
     );
   }
 

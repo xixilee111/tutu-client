@@ -121,21 +121,15 @@ class AboutView extends ConsumerWidget {
             items: [
               _buildLinkItem(
                 glyph: AppGlyphs.code,
-                title: appLocalizations.project,
-                url: 'https://github.com/$repository',
-                label: 'github.com/$repository',
+                title: '官网',
+                url: 'https://gz2.gleeze.com',
+                label: 'gz2.gleeze.com',
               ),
               _buildLinkItem(
                 glyph: AppGlyphs.cpu,
-                title: appLocalizations.core,
-                url: 'https://github.com/chen08209/Clash.Meta/tree/FlClash',
-                label: 'github.com/chen08209/Clash.Meta',
-              ),
-              _buildLinkItem(
-                glyph: AppGlyphs.send,
-                title: 'Telegram',
-                url: 'https://t.me/FlClash',
-                label: 't.me/FlClash',
+                title: '开源代码 (GPL-3.0)',
+                url: 'https://github.com/xixilee111/tutu-client',
+                label: 'github.com/xixilee111/tutu-client',
               ),
             ],
           ),
@@ -211,7 +205,7 @@ class _AboutHero extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            appName,
+            appDisplayName,
             style: AppTextStyle.title2.of(context, emphasized: true),
           ),
           const SizedBox(height: 10),
