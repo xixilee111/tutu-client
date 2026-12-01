@@ -56,6 +56,19 @@ jobs:
             echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
           } >> android/local.properties
 
+      - name: Verify patches are present
+        run: |
+          fail=0
+          check() { grep -qF "$2" "$1" || { echo "MISSING in $1: $2"; fail=1; }; }
+          check lib/enum/enum.dart "  renew,"
+          check lib/views/dashboard/widget_registry.dart "DashboardWidget.renew => const RenewCard()"
+          check lib/views/dashboard/widgets/widgets.dart "export 'renew.dart';"
+          check lib/models/generated/config.g.dart "DashboardWidget.renew: 'renew'"
+          check lib/providers/state/navigation.dart "DashboardWidget.renew"
+          check lib/application.dart "LoginGate(child: HomePage())"
+          if [ "$fail" -ne 0 ]; then echo "::error::apply_tutu.py 没有完整执行，请重新运行并推送"; exit 1; fi
+          echo "all patches present"
+
       - name: Pin site address into the app
         run: |
           sed -i "s#defaultValue: 'https://[^']*'#defaultValue: '${{ vars.TUTU_SITE }}'#" lib/tutu/tutu_config.dart
