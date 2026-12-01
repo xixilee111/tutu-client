@@ -471,6 +471,7 @@ enum DashboardWidget {
   networkTakeover(platforms: desktopPlatforms),
   serviceStatus,
   profiles,
+  renew,
   proxyGroups,
   connectionStats,
   intranetIp,

@@ -84,12 +84,15 @@ DashboardState dashboardState(Ref ref) {
   final dashboardWidgets = ref.watch(
     appSettingProvider.select((state) => state.dashboardWidgets),
   );
-  return DashboardState(
-    dashboardWidgets: [
-      for (final w in dashboardWidgets)
-        if (w != DashboardWidget.proxyGroups) w,
-    ],
-  );
+  final cards = [
+    for (final w in dashboardWidgets)
+      if (w != DashboardWidget.proxyGroups) w,
+  ];
+  if (!cards.contains(DashboardWidget.renew)) {
+    final at = cards.indexOf(DashboardWidget.profiles);
+    cards.insert(at == -1 ? cards.length : at + 1, DashboardWidget.renew);
+  }
+  return DashboardState(dashboardWidgets: cards);
 }
 
 @riverpod

@@ -28,3 +28,11 @@ const tutuSubQuery = String.fromEnvironment(
 
 String get tutuRegisterUrl => '$tutuSite/auth/register';
 String get tutuResetUrl => '$tutuSite/password/reset';
+
+/// 「续费」按钮打开的页面路径。旧版 SSPanel 是 /user/shop，新版多为 /user/product。
+const tutuRenewPath = String.fromEnvironment(
+  'TUTU_RENEW_PATH',
+  defaultValue: '/user/shop',
+);
+
+String get tutuRenewUrl => '$tutuSite$tutuRenewPath';

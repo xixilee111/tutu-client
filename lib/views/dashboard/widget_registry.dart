@@ -13,6 +13,7 @@ extension DashboardWidgetView on DashboardWidget {
     DashboardWidget.networkTakeover => const NetworkTakeoverCard(),
     DashboardWidget.serviceStatus => const ServiceStatusCard(),
     DashboardWidget.profiles => const ProfilesCard(),
+    DashboardWidget.renew => const RenewCard(),
     DashboardWidget.proxyGroups => const ProxyGroupsCard(),
     DashboardWidget.connectionStats => const ConnectionStatsCard(),
     DashboardWidget.intranetIp => const IntranetIpCard(),
@@ -27,6 +28,7 @@ extension DashboardWidgetView on DashboardWidget {
     DashboardWidget.networkTakeover => AppGlyphs.shuffle,
     DashboardWidget.serviceStatus => AppGlyphs.radar,
     DashboardWidget.profiles => AppGlyphs.profiles,
+    DashboardWidget.renew => AppGlyphs.bolt,
     DashboardWidget.proxyGroups => AppGlyphs.nodeGroup,
     DashboardWidget.connectionStats => AppGlyphs.connections,
     DashboardWidget.intranetIp => AppGlyphs.devices,
@@ -43,6 +45,7 @@ extension DashboardWidgetView on DashboardWidget {
       DashboardWidget.networkTakeover => appLocalizations.networkTakeover,
       DashboardWidget.serviceStatus => appLocalizations.serviceStatus,
       DashboardWidget.profiles => appLocalizations.profile,
+      DashboardWidget.renew => '续费',
       DashboardWidget.proxyGroups => appLocalizations.proxyGroup,
       DashboardWidget.connectionStats => appLocalizations.connectionStats,
       DashboardWidget.intranetIp => appLocalizations.intranetIP,
@@ -61,5 +64,6 @@ extension DashboardWidgetView on DashboardWidget {
   }
 
   /// It holds the start button, which has nowhere else to go.
-  bool get removable => this != DashboardWidget.currentOutbound;
+  bool get removable =>
+      this != DashboardWidget.currentOutbound && this != DashboardWidget.renew;
 }
