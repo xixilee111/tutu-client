@@ -4,7 +4,7 @@
 /// 也可以直接改下面的默认值。
 const tutuSite = String.fromEnvironment(
   'TUTU_SITE',
-  defaultValue: 'https://gz2.gleeze.com',
+  defaultValue: 'https://aaa.tutu11.xyz',
 );
 
 /// 登录接口路径（SSPanel 默认是 /auth/login）。
@@ -35,4 +35,12 @@ const tutuRenewPath = String.fromEnvironment(
   defaultValue: '/user/shop',
 );
 
-String get tutuRenewUrl => '$tutuSite$tutuRenewPath';
+/// 续费页面的完整地址（可以是和站点不同的域名）。留空则使用 站点地址 + tutuRenewPath。
+/// 例：https://tutu12.com/user/shop
+const tutuRenewFullUrl = String.fromEnvironment(
+  'TUTU_RENEW_URL',
+  defaultValue: 'https://tutu12.com',
+);
+
+String get tutuRenewUrl =>
+    tutuRenewFullUrl.isNotEmpty ? tutuRenewFullUrl : '$tutuSite$tutuRenewPath';

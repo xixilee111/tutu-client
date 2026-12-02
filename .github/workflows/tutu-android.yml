@@ -71,7 +71,7 @@ jobs:
 
       - name: Pin site address into the app
         run: |
-          sed -i "s#defaultValue: 'https://[^']*'#defaultValue: '${{ vars.TUTU_SITE }}'#" lib/tutu/tutu_config.dart
+          sed -i "/const tutuSite/,/);/ s#defaultValue: '[^']*'#defaultValue: '${{ vars.TUTU_SITE }}'#" lib/tutu/tutu_config.dart
           grep -n "tutuSite" -A3 lib/tutu/tutu_config.dart | head -6
 
       # Safety net: if any Linux host build hook runs, it needs GTK/glib headers.

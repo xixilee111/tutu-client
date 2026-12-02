@@ -122,8 +122,8 @@ class AboutView extends ConsumerWidget {
               _buildLinkItem(
                 glyph: AppGlyphs.code,
                 title: '官网',
-                url: 'https://gz2.gleeze.com',
-                label: 'gz2.gleeze.com',
+                url: 'https://tutu12.com',
+                label: 'tutu16.xyz',
               ),
               _buildLinkItem(
                 glyph: AppGlyphs.cpu,
