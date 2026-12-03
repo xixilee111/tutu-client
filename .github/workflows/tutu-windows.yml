@@ -42,6 +42,8 @@ jobs:
           check lib/models/generated/config.g.dart "DashboardWidget.renew: 'renew'"
           check lib/application.dart "LoginGate(child: HomePage())"
           check lib/tutu/support_view.dart "_WindowsCrispPane"
+          check lib/views/dashboard/dashboard.dart "renewRow,"
+          if grep -q "ProxyGroupsCard()" lib/views/dashboard/dashboard.dart; then echo "STILL PRESENT: ProxyGroupsCard"; fail=1; fi
           check pubspec.yaml "webview_flutter_windows:"
           check windows/CMakeLists.txt 'set(BINARY_NAME "TuTu")'
           check windows/packaging/exe/make_config.yaml "executable_name: TuTu.exe"

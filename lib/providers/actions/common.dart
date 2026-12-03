@@ -47,10 +47,10 @@ class CommonAction extends _$CommonAction {
 
   void updateMode() {
     ref.read(patchClashConfigProvider.notifier).update((state) {
-      final index = Mode.values.indexWhere((item) => item == state.mode);
-      if (index == -1) return state;
-      final nextIndex = index + 1 > Mode.values.length - 1 ? 0 : index + 1;
-      return state.copyWith(mode: Mode.values[nextIndex]);
+      const modes = [Mode.rule, Mode.global];
+      final index = modes.indexOf(state.mode);
+      final nextIndex = index == -1 ? 0 : (index + 1) % modes.length;
+      return state.copyWith(mode: modes[nextIndex]);
     });
   }
 

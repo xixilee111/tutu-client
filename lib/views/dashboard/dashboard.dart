@@ -183,11 +183,11 @@ class _DesktopDashboard extends StatelessWidget {
                 (1, NetworkTakeoverTile(TakeoverSwitch.tun)),
               ]
             : const [(2, VpnTile())];
-        final half = columns ~/ 2;
-        final summaries = row([
-          (half, const ConnectionStatsCard()),
-          (half, const ProxyGroupsSummaryCard()),
-        ]);
+        final summaries = row([(columns, const ConnectionStatsCard())]);
+        final renewRow = sized(
+          controlHeight,
+          row([(columns, const RenewCard())]),
+        );
         if (columns == 2) {
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -215,6 +215,7 @@ class _DesktopDashboard extends StatelessWidget {
                   middleHeight,
                   row(const [(1, IntranetIpCard()), (1, ProfilesCard())]),
                 ),
+                renewRow,
                 sized(
                   middleHeight,
                   row(const [(1, ServiceStatusCard()), (1, MemoryInfo())]),
@@ -251,13 +252,15 @@ class _DesktopDashboard extends StatelessWidget {
               (1, const MemoryInfo()),
             ]),
           ),
+          renewRow,
         ];
         final rowsHeight =
             padding.vertical +
             topHeight +
             controlHeight +
             middleHeight +
-            gap * 3;
+            controlHeight +
+            gap * 4;
         final tablesFit = constraints.maxHeight >= rowsHeight + tablesHeight;
         final fills = constraints.maxHeight >= rowsHeight + summaryHeight;
         return SingleChildScrollView(
@@ -281,10 +284,6 @@ class _DesktopDashboard extends StatelessWidget {
                             child: RepaintBoundary(
                               child: ConnectionsTableCard(),
                             ),
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: RepaintBoundary(child: ProxyGroupsCard()),
                           ),
                         ],
                       ),

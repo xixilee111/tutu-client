@@ -24,6 +24,28 @@ class RenewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final density = DashboardDensityScope.of(context);
     final mobile = !density.isDesktop;
+    if (!mobile) {
+      // 桌面版：一行高的横条，放在仪表盘「配置」卡片下方。
+      return DashboardCard(
+        semanticLabel: '续费',
+        onTap: _open,
+        child: Center(
+          child: DashboardCardHeader(
+            glyph: AppGlyphs.bolt,
+            title: '续费',
+            chevron: true,
+            trailing: [
+              Text(
+                '前往官网购买或续费套餐',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: DashboardText.label(context),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return DashboardCard(
       semanticLabel: '续费',
       onTap: _open,
