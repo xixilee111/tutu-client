@@ -1,0 +1,91 @@
+name: tutu-windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  FLUTTER_VERSION: '3.50.1'
+  GO_VERSION: '1.27.1'
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Enable git long paths
+        run: git config --global core.longpaths true
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: core/go.sum
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Verify patches are present
+        shell: bash
+        run: |
+          fail=0
+          check() { grep -qF "$2" "$1" || { echo "MISSING in $1: $2"; fail=1; }; }
+          check lib/enum/enum.dart "  renew,"
+          check lib/views/dashboard/widget_registry.dart "DashboardWidget.renew => const RenewCard()"
+          check lib/models/generated/config.g.dart "DashboardWidget.renew: 'renew'"
+          check lib/application.dart "LoginGate(child: HomePage())"
+          check lib/tutu/support_view.dart "_WindowsCrispPane"
+          check pubspec.yaml "webview_flutter_windows:"
+          check windows/CMakeLists.txt 'set(BINARY_NAME "TuTu")'
+          check windows/packaging/exe/make_config.yaml "executable_name: TuTu.exe"
+          if [ "$fail" -ne 0 ]; then echo "::error::apply_tutu.py 没有完整执行，请重新运行并推送"; exit 1; fi
+          echo "all patches present"
+
+      - name: Pin site address into the app
+        shell: bash
+        run: |
+          sed -i "/const tutuSite/,/);/ s#defaultValue: '[^']*'#defaultValue: '${{ vars.TUTU_SITE }}'#" lib/tutu/tutu_config.dart
+          grep -n "tutuSite" -A3 lib/tutu/tutu_config.dart | head -6
+
+      - name: Get Flutter dependencies
+        run: |
+          flutter --version
+          flutter pub get
+
+      # The Go core embeds this bundle; pinned by hash, same as upstream.
+      - name: Fetch CA certificates
+        shell: bash
+        env:
+          CA_BUNDLE: cacert-2026-09-25.pem
+          CA_BUNDLE_SHA256: a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505
+        run: |
+          bundle=core/Clash.Meta/component/ca/ca-certificates.crt
+          curl -fsSL --retry 3 -o "$bundle" "https://curl.se/ca/$CA_BUNDLE"
+          echo "$CA_BUNDLE_SHA256  $bundle" | sha256sum -c -
+
+      # Use `dart`, not `dart run`: `dart run` would first build host hooks.
+      - name: Build Windows installer
+        run: dart tool/package.dart windows --env stable -v
+
+      - name: Rename artifacts
+        shell: bash
+        run: |
+          cd dist
+          for f in FlClash-*; do
+            [ -e "$f" ] || continue
+            mv "$f" "TuTu-${f#FlClash-}"
+          done
+          ls -la
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tutu-windows
+          path: dist/**
+          if-no-files-found: error

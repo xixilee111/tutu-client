@@ -33,8 +33,8 @@ class Navigation implements NavigationPort {
         label: PageLabel.requests,
         builder: (_) => const RequestsView(),
         modes: capturing
-            ? [NavigationItemMode.desktop, NavigationItemMode.mobile]
-            : [NavigationItemMode.desktop, NavigationItemMode.moreFull],
+            ? [NavigationItemMode.mobile]
+            : [NavigationItemMode.moreFull],
       ),
       NavigationItem(
         glyph: AppGlyphs.profiles,
