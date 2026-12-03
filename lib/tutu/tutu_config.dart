@@ -44,3 +44,19 @@ const tutuRenewFullUrl = String.fromEnvironment(
 
 String get tutuRenewUrl =>
     tutuRenewFullUrl.isNotEmpty ? tutuRenewFullUrl : '$tutuSite$tutuRenewPath';
+
+/// Crisp 在线客服的 Website ID（Crisp 后台 → 设置 → 网站设置 → 安装代码里的 CRISP_WEBSITE_ID）。
+const tutuCrispWebsiteId = String.fromEnvironment(
+  'TUTU_CRISP_ID',
+  defaultValue: 'ef774bdf-f732-4afa-be40-aa0f79aba025',
+);
+
+/// 客服页右上角是否保留「设置」入口（进入原来的「工具」页：语言、主题、进阶配置等）。
+const tutuShowSettingsEntry = bool.fromEnvironment(
+  'TUTU_SHOW_SETTINGS',
+  defaultValue: true,
+);
+
+/// 本地保存的键：登录邮箱、Crisp 会话令牌（每次登录重新生成，不要和别的站点共用）。
+const tutuEmailPrefKey = 'tutu_email';
+const tutuCrispTokenPrefKey = 'tutu_crisp_token';

@@ -9,7 +9,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 const _kSubKey = 'tutu_sub_url';
-const _kEmailKey = 'tutu_email';
 
 const _brandA = Color(0xFF6C5CFF);
 const _brandB = Color(0xFF24BEFF);
@@ -67,7 +66,7 @@ class _LoginPageState extends ConsumerState<_LoginPage> {
   void initState() {
     super.initState();
     SharedPreferences.getInstance().then((p) {
-      final e = p.getString(_kEmailKey);
+      final e = p.getString(tutuEmailPrefKey);
       if (e != null && mounted) _email.text = e;
     });
   }
@@ -103,7 +102,9 @@ class _LoginPageState extends ConsumerState<_LoginPage> {
         url,
       ]);
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_kEmailKey, email);
+      await prefs.setString(tutuEmailPrefKey, email);
+      // 换账号登录时不沿用上一个账号的客服会话
+      await prefs.remove(tutuCrispTokenPrefKey);
       await prefs.setString(_kSubKey, url);
       if (!mounted) return;
       // 登录成功后进入「代理」页（配置页已隐藏）。

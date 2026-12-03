@@ -2,6 +2,7 @@ import 'package:fl_clash/common/app_ports.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/ui/icons/app_glyphs.dart';
+import 'package:fl_clash/tutu/support_view.dart';
 import 'package:fl_clash/views/views.dart';
 
 class Navigation implements NavigationPort {
@@ -54,9 +55,9 @@ class Navigation implements NavigationPort {
         modes: openLogs ? [NavigationItemMode.more] : [],
       ),
       NavigationItem(
-        glyph: AppGlyphs.tools,
+        glyph: AppGlyphs.account,
         label: PageLabel.tools,
-        builder: (_) => const ToolsView(),
+        builder: (_) => const SupportView(),
         modes: [NavigationItemMode.desktop, NavigationItemMode.mobile],
       ),
     ];
